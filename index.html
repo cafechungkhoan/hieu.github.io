@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Lịch Hẹn Gặp Mặt - Booking System</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📅 Đặt Lịch Hẹn Gặp Mặt</h1>
+            <p>Chọn thời gian phù hợp nhất cho cuộc hẹn của bạn</p>
+        </div>
+
+        <div class="booking-form">
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step-line">
+                    <div class="step-line-fill" id="stepLineFill"></div>
+                </div>
+                <div class="step active" id="step1">1</div>
+                <div class="step" id="step2">2</div>
+                <div class="step" id="step3">3</div>
+                <div class="step" id="step4">4</div>
+            </div>
+
+            <!-- Step 1: Service Selection -->
+            <div class="form-step active" id="step1Form">
+                <h2>Chọn Loại Dịch Vụ</h2>
+                <div class="service-options">
+                    <div class="service-option" data-service="consultation">
+                        <h3>💼 Tư Vấn</h3>
+                        <p>30 phút</p>
+                    </div>
+                    <div class="service-option" data-service="meeting">
+                        <h3>🤝 Họp Trực Tiếp</h3>
+                        <p>60 phút</p>
+                    </div>
+                    <div class="service-option" data-service="presentation">
+                        <h3>📊 Thuyết Trình</h3>
+                        <p>90 phút</p>
+                    </div>
+                    <div class="service-option" data-service="other">
+                        <h3>📝 Khác</h3>
+                        <p>Tùy chỉnh</p>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <div></div>
+                    <button class="btn btn-primary" id="step1Next" disabled>Tiếp Theo →</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Date Selection -->
+            <div class="form-step" id="step2Form">
+                <h2>Chọn Ngày</h2>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="calendar-nav" id="prevMonth">← Tháng Trước</button>
+                        <div class="calendar-month" id="currentMonth"></div>
+                        <button class="calendar-nav" id="nextMonth">Tháng Sau →</button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="step2Prev">← Quay Lại</button>
+                    <button class="btn btn-primary" id="step2Next" disabled>Tiếp Theo →</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Time Selection -->
+            <div class="form-step" id="step3Form">
+                <h2>Chọn Giờ</h2>
+                <p class="selected-date-info">Ngày đã chọn: <strong id="selectedDateDisplay"></strong></p>
+                <div class="time-slots" id="timeSlots"></div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="step3Prev">← Quay Lại</button>
+                    <button class="btn btn-primary" id="step3Next" disabled>Tiếp Theo →</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Customer Information -->
+            <div class="form-step" id="step4Form">
+                <h2>Thông Tin Khách Hàng</h2>
+                <div class="form-group">
+                    <label for="customerName">Họ và Tên *</label>
+                    <input type="text" id="customerName" placeholder="Nhập họ và tên của bạn" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email *</label>
+                    <input type="email" id="customerEmail" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">Số Điện Thoại *</label>
+                    <input type="tel" id="customerPhone" placeholder="0123456789" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerCompany">Công Ty / Tổ Chức</label>
+                    <input type="text" id="customerCompany" placeholder="Tên công ty (tùy chọn)">
+                </div>
+                <div class="form-group">
+                    <label for="customerNote">Ghi Chú</label>
+                    <textarea id="customerNote" placeholder="Thêm bất kỳ thông tin nào bạn muốn chia sẻ..."></textarea>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="step4Prev">← Quay Lại</button>
+                    <button class="btn btn-primary" id="submitBooking">Xác Nhận Đặt Lịch ✓</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Confirmation -->
+            <div class="form-step" id="step5Form">
+                <div class="confirmation">
+                    <div class="confirmation-icon"></div>
+                    <h2>Đặt Lịch Thành Công!</h2>
+                    <p>Cảm ơn bạn đã đặt lịch hẹn với chúng tôi.</p>
+                    <p>Chúng tôi đã gửi email xác nhận đến địa chỉ email của bạn.</p>
+                    
+                    <div class="confirmation-details" id="confirmationDetails"></div>
+                    
+                    <button class="btn btn-primary" id="newBooking">Đặt Lịch Mới</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
+
